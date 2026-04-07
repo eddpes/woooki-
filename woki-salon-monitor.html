@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WOKI - Salon Monitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Work Sans', sans-serif; }
+        .alert-pulse {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="flex h-screen flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">restaurant_menu</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">WOKI Gastronomy</h1>
+</div>
+<div class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+<label class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm pl-10 pr-4 py-2 w-64 placeholder:text-slate-400" placeholder="Search tables or staff..." type="text"/>
+</label>
+</div>
+</div>
+<nav class="flex items-center gap-6">
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-bold text-primary border-b-2 border-primary pb-1" href="#">Salon Monitor</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Menu</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Stock</a>
+<a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="#">Staff</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border border-primary/30">
+<img alt="User Profile Avatar" class="h-full w-full object-cover" data-alt="Professional profile headshot of a restaurant manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABVZG9h_bEX7fD_Mz3RKfQ0arCKZ_oRfIz_URiuxMTEtPMMC9JbMdKK1bhk4YwwEtx0UE9vAfN56AA1dt5ytNL3cOhGgNE0m9fC0vPlvah12TRSHKRB5lqGI2UIXefRzZ-D7Gb0H5GIQ3QH5hsb-c-_9bNkTKimjb-aRKNaSXI5u-u55fhTAzPAWVMCzbwOk0jPqGGmaQv9q_s7ewVrPVvyjMZOdfwD0w8YucXMr6lJ_fkmxWc8Cq17VC_t6HfyyNHuqa1_yIeb6U"/>
+</div>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Side: Table Layout Area -->
+<div class="flex flex-1 flex-col p-6 overflow-y-auto">
+<div class="flex items-center justify-between mb-6">
+<div class="flex gap-4">
+<button class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold shadow-sm">Main Hall</button>
+<button class="px-4 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50">Terrace</button>
+<button class="px-4 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50">VIP Lounge</button>
+<button class="px-4 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50">Bar Area</button>
+</div>
+<div class="flex items-center gap-6 text-xs font-medium uppercase tracking-wider text-slate-500">
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-slate-300"></span> Free</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span> Occupied</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-400"></span> In Progress</div>
+</div>
+</div>
+<!-- Interactive Table Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+<!-- Free Table -->
+<div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer hover:border-primary transition-all shadow-sm">
+<div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 border-4 border-slate-200 dark:border-slate-700 flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-slate-500">T1</span>
+</div>
+<span class="text-xs text-slate-400 font-medium">Available</span>
+</div>
+<!-- Occupied - Green Timer -->
+<div class="group relative bg-white dark:bg-slate-900 border-2 border-primary rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer shadow-md">
+<div class="absolute top-2 right-2 flex items-center gap-1 bg-green-100 text-green-700 px-1.5 py-0.5 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px] fill-1">timer</span> 0:45
+                        </div>
+<div class="w-16 h-16 rounded-full bg-primary/10 border-4 border-primary flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-primary">T2</span>
+</div>
+<span class="text-xs text-primary font-bold">Occupied</span>
+</div>
+<!-- In Progress - Yellow Timer -->
+<div class="group relative bg-white dark:bg-slate-900 border-2 border-amber-400 rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer shadow-md">
+<div class="absolute top-2 right-2 flex items-center gap-1 bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px] fill-1">timer</span> 6:20
+                        </div>
+<div class="w-16 h-16 rounded-full bg-amber-50 border-4 border-amber-400 flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-amber-600">T3</span>
+</div>
+<span class="text-xs text-amber-600 font-bold">Billing</span>
+</div>
+<!-- Alert State - Red Timer -->
+<div class="group relative bg-white dark:bg-slate-900 border-2 border-red-500 rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer shadow-lg alert-pulse">
+<div class="absolute top-2 right-2 flex items-center gap-1 bg-red-100 text-red-700 px-1.5 py-0.5 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px] fill-1">error</span> 14:10
+                        </div>
+<div class="w-16 h-16 rounded-full bg-red-50 border-4 border-red-500 flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-red-600">T4</span>
+</div>
+<span class="text-xs text-red-600 font-bold uppercase tracking-tighter">Delay Alert</span>
+</div>
+<!-- Occupied -->
+<div class="group relative bg-white dark:bg-slate-900 border-2 border-primary rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer shadow-md">
+<div class="absolute top-2 right-2 flex items-center gap-1 bg-green-100 text-green-700 px-1.5 py-0.5 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px] fill-1">timer</span> 0:12
+                        </div>
+<div class="w-16 h-16 rounded-full bg-primary/10 border-4 border-primary flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-primary">T5</span>
+</div>
+<span class="text-xs text-primary font-bold">New Guest</span>
+</div>
+<!-- Free Table (Circle Shape) -->
+<div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full p-4 flex flex-col items-center justify-center aspect-square cursor-pointer hover:border-primary transition-all shadow-sm">
+<div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 border-4 border-slate-200 dark:border-slate-700 flex items-center justify-center">
+<span class="text-lg font-bold text-slate-500">T6</span>
+</div>
+</div>
+<!-- Repeat some tables to fill the layout -->
+<div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer hover:border-primary transition-all shadow-sm">
+<div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 border-4 border-slate-200 dark:border-slate-700 flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-slate-500">T7</span>
+</div>
+<span class="text-xs text-slate-400 font-medium">Available</span>
+</div>
+<div class="group relative bg-white dark:bg-slate-900 border-2 border-primary rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer shadow-md">
+<div class="absolute top-2 right-2 flex items-center gap-1 bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px] fill-1">timer</span> 5:15
+                        </div>
+<div class="w-16 h-16 rounded-full bg-primary/10 border-4 border-primary flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-primary">T8</span>
+</div>
+<span class="text-xs text-primary font-bold">Main Course</span>
+</div>
+<div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer hover:border-primary transition-all shadow-sm">
+<div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 border-4 border-slate-200 dark:border-slate-700 flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-slate-500">T9</span>
+</div>
+<span class="text-xs text-slate-400 font-medium">Reserved 19:00</span>
+</div>
+<div class="group relative bg-white dark:bg-slate-900 border-2 border-amber-400 rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer shadow-md">
+<div class="absolute top-2 right-2 flex items-center gap-1 bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px] fill-1">timer</span> 7:45
+                        </div>
+<div class="w-16 h-16 rounded-full bg-amber-50 border-4 border-amber-400 flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-amber-600">T10</span>
+</div>
+<span class="text-xs text-amber-600 font-bold">Check Out</span>
+</div>
+<div class="group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer hover:border-primary transition-all shadow-sm">
+<div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 border-4 border-slate-200 dark:border-slate-700 flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-slate-500">T11</span>
+</div>
+<span class="text-xs text-slate-400 font-medium">Available</span>
+</div>
+<div class="group relative bg-white dark:bg-slate-900 border-2 border-red-500 rounded-xl p-4 flex flex-col items-center justify-center aspect-square cursor-pointer shadow-lg alert-pulse">
+<div class="absolute top-2 right-2 flex items-center gap-1 bg-red-100 text-red-700 px-1.5 py-0.5 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px] fill-1">error</span> 22:30
+                        </div>
+<div class="w-16 h-16 rounded-full bg-red-50 border-4 border-red-500 flex items-center justify-center mb-3">
+<span class="text-lg font-bold text-red-600">T12</span>
+</div>
+<span class="text-xs text-red-600 font-bold uppercase tracking-tighter">Kitchen Delay</span>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Table Details -->
+<aside class="w-80 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex flex-col">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-2xl font-bold">Table T4</h2>
+<span class="px-2 py-1 rounded bg-red-100 text-red-700 text-[10px] font-bold uppercase">Critical Delay</span>
+</div>
+<p class="text-sm text-slate-500">Section: Main Hall • 4 Guests</p>
+</div>
+<div class="flex-1 overflow-y-auto p-6">
+<div class="space-y-6">
+<!-- Order Status -->
+<div>
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Current Status</h3>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="text-sm">Time Elapsed:</span>
+<span class="text-sm font-bold text-red-600">14m 10s</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm">Assigned Staff:</span>
+<span class="text-sm font-medium">Marco V.</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm">Order Phase:</span>
+<span class="text-sm font-medium">Waiting for Main</span>
+</div>
+</div>
+</div>
+<!-- Active Orders List -->
+<div>
+<h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Active Order items</h3>
+<div class="space-y-3">
+<div class="flex items-center justify-between group">
+<div>
+<p class="text-sm font-semibold">Truffle Tagliatelle</p>
+<p class="text-xs text-slate-400">Main • Ordered 15m ago</p>
+</div>
+<span class="text-sm font-bold">$24.00</span>
+</div>
+<div class="flex items-center justify-between group">
+<div>
+<p class="text-sm font-semibold">Wagyu Beef Burger</p>
+<p class="text-xs text-slate-400">Main • Ordered 15m ago</p>
+</div>
+<span class="text-sm font-bold">$28.00</span>
+</div>
+<div class="flex items-center justify-between group opacity-50">
+<div>
+<p class="text-sm font-semibold">Red Wine (Glass)</p>
+<p class="text-xs text-slate-400">Served</p>
+</div>
+<span class="text-sm font-bold">$12.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="p-6 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-y-3">
+<div class="flex items-center justify-between mb-2">
+<span class="text-base font-medium">Subtotal</span>
+<span class="text-xl font-bold">$64.00</span>
+</div>
+<button class="w-full bg-primary text-white font-bold py-3 rounded-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">receipt_long</span>
+                        Print Bill
+                    </button>
+<button class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold py-3 rounded-lg hover:bg-slate-50 transition-all">
+                        Edit Order
+                    </button>
+</div>
+</aside>
+</main>
+<!-- Status Bar -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-2 flex items-center justify-between text-xs text-slate-500">
+<div class="flex gap-4">
+<span>System Online</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500"></span> POS Connected</span>
+</div>
+<div>
+                Tuesday, Oct 24 • 19:42 PM
+            </div>
+</footer>
+</div>
+</body></html>
